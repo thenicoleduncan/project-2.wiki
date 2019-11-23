@@ -1,7 +1,3 @@
-Welcome to the project-2 wiki!
-
-[Please add to this document as you see fit]
-
 Needed views and controllers
 Notes:
 	1 calendar per user
@@ -22,12 +18,13 @@ Database:
 			id, user
 		}
 		calendar_events {
-			id, calendar_id
+			id, calendar_id, description, date
 		}
+
 
 api:
 
-/users :id 
+/users :id
 
 /goals :id/:user
 
@@ -43,6 +40,7 @@ view:
 /calendar
 
 /goal :id
+
 
 api.users =
 	will allow pulling data on any particular user based on user id. Data returned in JSON format
@@ -64,3 +62,11 @@ view.calendar =
 
 view.goals = 
 	show list tasks that belong to the particular goal. Tasks are pullled by goal id
+
+
+FrontEnd Design Thoughts:
+
+Tasks should be edited in-line and posted upon save. There should not be a page load when saving or modifying a task.
+	1. The tasks should also not reload upon save. $.ajax(post) and
+
+The user should be able to add tasks to their Google calendar
