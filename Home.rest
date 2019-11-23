@@ -26,14 +26,22 @@ Database:
 		}
 
 api:
-/users :id
+
+/users :id 
+
 /goals :id/:user
+
 /tasks :id/:user/:goal
+
 /calendars :id/:user
 
+
 view:
+
 /account 
+
 /calendar
+
 /goal :id
 
 api.users =
