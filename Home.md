@@ -3,23 +3,31 @@ Notes:
 	1 calendar per user
 	2. Using google calendar, need to make sure that when a task is edited or deleted it is important that that reflects onthe google calendar
 
-Database:
-	tables:
-		users {
-			id, name, email
-		}
-		goals {
-			id, description, user_id
-		}
-		tasks {
-			id, description, goal, [user], due_date, start_date
-		}
-		calendars {
-			id, user
-		}
-		calendar_events {
-			id, calendar_id, description, date
-		}
+> Database:
+> 	tables:
+> 		users {
+> 			id, name, email
+> 		}
+> 		goals {
+> 			id, description, userId
+> 		}
+> 		tasks {
+> 			id, description, goal, [user], due_date, start_date
+> 		}
+>                 milestones {
+>                         id, description, goalId
+>                 }
+> 		calendars {
+> 			id, user
+> 		}
+> 		calendar_events {
+> 			id, calendar_id, description, date
+> 		}
+
+task -> milestone -> goal -> user
+Multiple Tasks belong to one Milestone
+Multiple Milestones belong to one Goal
+Multiple Goals belong to one User
 
 
 api:
